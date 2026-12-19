@@ -3401,7 +3401,9 @@ function activateHit(idx){
 }
 function nextHit(dir){
   if(!searchHits.length) return;
-  const next = (hitIdx + dir + searchHits.length) % searchHits.length;
+  const next = (hitIdx === -1)
+    ? (dir > 0 ? 0 : searchHits.length - 1)
+    : ((hitIdx + dir + searchHits.length) % searchHits.length);
   if(next >= renderedLimit){
     renderedLimit = next + 100;
     renderSearchList();
@@ -3465,7 +3467,8 @@ function runSearch(){
   applyRowFilter();
 
   if(searchHits.length){
-    activateHit(0);
+    cnt.textContent = searchHits.length + ' 处';
+    syncVisibleHighlights();
   } else {
     cnt.textContent = '0';
   }
