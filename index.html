@@ -444,6 +444,25 @@ html.dark .hl-btn-cancel:hover{background:#32373e}
 .nt-tools{display:flex;flex-wrap:wrap;gap:.28rem;padding:.15rem .1rem .5rem;margin-bottom:.38rem;
           border-bottom:1px dashed #d8ccb8}
 html.dark .nt-tools{border-bottom-color:#363a40}
+.sb-mini-btn.sync-on{border-color:#22c55e;color:#15803d}
+html.dark .sb-mini-btn.sync-on{border-color:#34d399;color:#a5ffffaf}
+.nt-sync-box{display:none;background:#faf5ec;border:1px solid #dfd4c2;border-radius:6px;
+             padding:.52rem .58rem;margin-bottom:.5rem;font-size:.73rem;color:#5a4936}
+.nt-sync-box.open{display:block}
+.nt-sync-stat{font-weight:600;margin-bottom:.38rem;display:flex;align-items:center;justify-content:space-between;gap:.3rem}
+.nt-sync-box input{width:100%;background:#fff;border:1px solid #cfc1ab;border-radius:4px;
+                   padding:.24rem .4rem;font:inherit;font-size:.73rem;color:var(--ink);margin-bottom:.32rem}
+.nt-sync-help{font-size:.69rem;color:#82705b;line-height:1.45;margin-bottom:.38rem}
+.nt-sync-help a{color:var(--accent);text-decoration:underline}
+.nt-sync-btns{display:flex;gap:.32rem}
+.nt-sync-btns button{flex:1;padding:.22rem .35rem;border-radius:4px;font:inherit;font-size:.72rem;cursor:pointer}
+.nt-sync-go{background:var(--accent);border:1px solid var(--accent);color:#fff;font-weight:600}
+.nt-sync-off{background:none;border:1px solid #cbbda6;color:#6e5b47}
+html.dark .nt-sync-box{background:#1f2226;border-color:#383e46;color:#B3BEC4}
+html.dark .nt-sync-box input{background:#16181a;border-color:#40464e;color:#ffffff}
+html.dark .nt-sync-help{color:#8b979f}
+html.dark .nt-sync-help a{color:#a5ffffaf}
+html.dark .nt-sync-off{border-color:#484e56;color:#cce7f8}
 .nt-empty{padding:1.4rem .5rem;text-align:center;font-size:.78rem;color:#8a7863;line-height:1.6}
 html.dark .nt-empty{color:#7f8d96}
 .nt-card{background:#fffdf8;border:1px solid #e2d8c7;border-left:3px solid #eab308;
@@ -548,10 +567,23 @@ html.dark .sz-toast{background:#2a99da;color:#ffffff}
     </div>
     <div id="sb-notes" class="sb-pane">
       <div class="nt-tools">
+        <button id="nt-sync-btn" class="sb-mini-btn" onclick="toggleSyncBox()" title="配置私人 GitHub Gist 多端云同步">☁ 云同步</button>
         <button class="sb-mini-btn" onclick="exportNotesMarkdown()" title="导出为 Markdown（可直接导入 Obsidian）">导出 MD</button>
         <button class="sb-mini-btn" onclick="exportNotesJson()" title="导出 JSON 备份文件">备份 JSON</button>
         <button class="sb-mini-btn" onclick="triggerImportNotes()" title="从 JSON 备份导入合并">导入</button>
         <input id="nt-import-file" type="file" accept=".json,application/json" style="display:none" onchange="handleImportNotes(event)">
+      </div>
+      <div id="nt-sync-box" class="nt-sync-box">
+        <div class="nt-sync-stat"><span id="nt-sync-stat">未开启云同步</span></div>
+        <input id="nt-sync-token" type="password" placeholder="粘贴 GitHub Token（仅需勾选 gist 权限）" autocomplete="off">
+        <input id="nt-sync-gist" type="text" placeholder="Gist ID（留空自动查找或新建私密 Gist）" autocomplete="off">
+        <div class="nt-sync-help">数据仅保存在您个人名下的私密 Gist，Token 仅存本机。
+          <a href="https://github.com/settings/tokens/new?scopes=gist&description=Sein-und-Zeit-Notes" target="_blank" rel="noopener">点此快速生成 Token ↗</a>
+        </div>
+        <div class="nt-sync-btns">
+          <button class="nt-sync-go" onclick="connectAndSync()">连接 / 立即同步</button>
+          <button class="nt-sync-off" onclick="disconnectSync()">断开</button>
+        </div>
       </div>
       <div id="nt-list"></div>
     </div>
@@ -3652,9 +3684,16 @@ function toggleTheme(ev){
   applyTheme(next);
 }
 
-/* ---------- Built-in Lightweight Highlights & Notes (localStorage) ---------- */
+/* ---------- Built-in Lightweight Highlights & Notes (localStorage + Optional GitHub Gist Sync) ---------- */
 const AN_KEY = 'sz-annotations-v1';
+const AN_DEL_KEY = 'sz-annotations-del-v1';
+const SYNC_KEY = 'sz-sync-v1';
+const GIST_FILE = 'sein-und-zeit-notes.json';
 let annotations = [];
+let deletedMap = {};     // {anId: deletedTimestamp}
+let syncCfg = {token: '', gistId: '', lastSync: 0};
+let syncTimer = null;
+let isSyncing = false;
 let pendingSel = null;   // {sid, col, h, sec, start, end, quote, rect}
 let editingAnId = null;
 let editingColor = 'yellow';
@@ -3667,7 +3706,7 @@ function showToast(msg){
   el.textContent = msg;
   el.classList.add('show');
   clearTimeout(toastTimer);
-  toastTimer = setTimeout(() => el.classList.remove('show'), 1800);
+  toastTimer = setTimeout(() => el.classList.remove('show'), 2000);
 }
 function loadAnnotations(){
   try{
@@ -3676,9 +3715,31 @@ function loadAnnotations(){
     return Array.isArray(arr) ? arr : [];
   }catch(e){ return []; }
 }
-function saveAnnotations(){
-  try{ localStorage.setItem(AN_KEY, JSON.stringify(annotations)); }catch(e){}
+function loadDeletedMap(){
+  try{
+    const raw = localStorage.getItem(AN_DEL_KEY);
+    const obj = raw ? JSON.parse(raw) : {};
+    return (obj && typeof obj === 'object') ? obj : {};
+  }catch(e){ return {}; }
+}
+function loadSyncCfg(){
+  try{
+    const raw = localStorage.getItem(SYNC_KEY);
+    const obj = raw ? JSON.parse(raw) : {};
+    return {token: obj.token || '', gistId: obj.gistId || '', lastSync: obj.lastSync || 0};
+  }catch(e){ return {token: '', gistId: '', lastSync: 0}; }
+}
+function saveSyncCfg(){
+  try{ localStorage.setItem(SYNC_KEY, JSON.stringify(syncCfg)); }catch(e){}
+  updateSyncUi();
+}
+function saveAnnotations(skipCloud){
+  try{
+    localStorage.setItem(AN_KEY, JSON.stringify(annotations));
+    localStorage.setItem(AN_DEL_KEY, JSON.stringify(deletedMap));
+  }catch(e){}
   renderNotesSidebar();
+  if(!skipCloud && syncCfg.token) scheduleCloudSync();
 }
 function getCellBody(sid, col){
   const tr = document.getElementById(sid);
@@ -3839,7 +3900,8 @@ function createHighlight(color, openEditor){
     quote: info.quote,
     color: color || 'yellow',
     note: '',
-    createdAt: Date.now()
+    createdAt: Date.now(),
+    updatedAt: Date.now()
   };
   annotations.push(an);
   applyAnnotationToDom(an);
@@ -3891,6 +3953,7 @@ function setEditColor(c){
   const an = annotations.find(a => a.id === editingAnId);
   if(an){
     an.color = c;
+    an.updatedAt = Date.now();
     updateAnnotationDomStyle(an);
     saveAnnotations();
   }
@@ -3900,6 +3963,7 @@ function saveEditNote(){
   if(!an){ hideHlEdit(); return; }
   an.color = editingColor;
   an.note = document.getElementById('hl-edit-ta').value.trim();
+  an.updatedAt = Date.now();
   updateAnnotationDomStyle(an);
   saveAnnotations();
   hideHlEdit();
@@ -3909,6 +3973,7 @@ function deleteEditNote(anId){
   const targetId = anId || editingAnId;
   if(!targetId) return;
   annotations = annotations.filter(a => a.id !== targetId);
+  deletedMap[targetId] = Date.now();
   removeAnnotationFromDom(targetId);
   saveAnnotations();
   if(editingAnId === targetId) hideHlEdit();
@@ -4002,14 +4067,16 @@ function handleImportNotes(ev){
   const reader = new FileReader();
   reader.onload = () => {
     try{
-      const arr = JSON.parse(reader.result);
-      if(!Array.isArray(arr)) throw new Error('invalid');
+      const parsed = JSON.parse(reader.result);
+      const arr = Array.isArray(parsed) ? parsed : (Array.isArray(parsed && parsed.annotations) ? parsed.annotations : null);
+      if(!arr) throw new Error('invalid');
       const existing = new Set(annotations.map(a => a.id));
       let added = 0;
       arr.forEach(an => {
         if(!an || !an.sid || !an.col || !an.quote || existing.has(an.id)) return;
         const overlap = annotations.find(a => a.sid === an.sid && a.col === an.col && !(an.end <= a.start || an.start >= a.end));
         if(overlap) return;
+        if(!an.updatedAt) an.updatedAt = an.createdAt || Date.now();
         annotations.push(an);
         applyAnnotationToDom(an);
         existing.add(an.id);
@@ -4023,12 +4090,210 @@ function handleImportNotes(ev){
   };
   reader.readAsText(file, 'utf-8');
 }
+
+/* ---------- GitHub Gist Private Two-Way Cloud Sync ---------- */
+function fmtTime(ts){
+  if(!ts) return '';
+  const d = new Date(ts);
+  const p = n => String(n).padStart(2, '0');
+  return p(d.getHours()) + ':' + p(d.getMinutes());
+}
+function updateSyncUi(statusText){
+  const btn = document.getElementById('nt-sync-btn');
+  const stat = document.getElementById('nt-sync-stat');
+  const tk = document.getElementById('nt-sync-token');
+  const gid = document.getElementById('nt-sync-gist');
+  const connected = !!syncCfg.token;
+  if(btn){
+    btn.classList.toggle('sync-on', connected);
+    btn.textContent = isSyncing ? '☁ 同步中…' : (connected ? '☁ 已同步' : '☁ 云同步');
+  }
+  if(stat){
+    if(statusText) stat.textContent = statusText;
+    else if(isSyncing) stat.textContent = '正在与 GitHub Gist 同步…';
+    else if(connected) stat.textContent = syncCfg.lastSync ? ('已连接 · 上次同步 ' + fmtTime(syncCfg.lastSync)) : '已连接私密 Gist';
+    else stat.textContent = '未开启云同步（当前仅本地保存）';
+  }
+  if(tk && !tk.value && syncCfg.token) tk.value = syncCfg.token;
+  if(gid && syncCfg.gistId) gid.value = syncCfg.gistId;
+}
+function toggleSyncBox(){
+  const box = document.getElementById('nt-sync-box');
+  if(!box) return;
+  box.classList.toggle('open');
+  updateSyncUi();
+}
+function disconnectSync(){
+  syncCfg = {token: '', gistId: '', lastSync: 0};
+  const tk = document.getElementById('nt-sync-token');
+  const gid = document.getElementById('nt-sync-gist');
+  if(tk) tk.value = '';
+  if(gid) gid.value = '';
+  saveSyncCfg();
+  showToast('已断开云同步（本地笔记保留）');
+}
+function scheduleCloudSync(){
+  if(!syncCfg.token) return;
+  clearTimeout(syncTimer);
+  syncTimer = setTimeout(() => syncWithGist(true), 1500);
+}
+function rebuildAllAnnotationDom(){
+  const existing = document.querySelectorAll('span.u-hl');
+  const touched = new Set();
+  existing.forEach(sp => {
+    const p = sp.parentNode;
+    if(!p) return;
+    while(sp.firstChild) p.insertBefore(sp.firstChild, sp);
+    p.removeChild(sp);
+    touched.add(p);
+  });
+  touched.forEach(p => p.normalize());
+  for(let i = 0; i < annotations.length; i++){
+    applyAnnotationToDom(annotations[i]);
+  }
+}
+function mergeAnnotationStates(localArr, localDel, remoteArr, remoteDel){
+  const mergedDel = Object.assign({}, localDel || {});
+  if(remoteDel && typeof remoteDel === 'object'){
+    Object.keys(remoteDel).forEach(k => {
+      if(!mergedDel[k] || remoteDel[k] > mergedDel[k]) mergedDel[k] = remoteDel[k];
+    });
+  }
+  const byId = new Map();
+  const ingest = arr => {
+    if(!Array.isArray(arr)) return;
+    for(let i = 0; i < arr.length; i++){
+      const a = arr[i];
+      if(!a || !a.id || !a.sid || !a.col || !a.quote) continue;
+      const ts = a.updatedAt || a.createdAt || 0;
+      if(mergedDel[a.id] && mergedDel[a.id] >= ts) continue;
+      const prev = byId.get(a.id);
+      if(!prev || ts > (prev.updatedAt || prev.createdAt || 0)){
+        byId.set(a.id, a);
+      }
+    }
+  };
+  ingest(localArr);
+  ingest(remoteArr);
+  // Deduplicate accidental overlaps on same (sid, col) keeping newest
+  const sorted = Array.from(byId.values()).sort((a, b) => (b.updatedAt || b.createdAt || 0) - (a.updatedAt || a.createdAt || 0));
+  const finalArr = [];
+  for(let i = 0; i < sorted.length; i++){
+    const a = sorted[i];
+    const ov = finalArr.find(x => x.sid === a.sid && x.col === a.col && !(a.end <= x.start || a.start >= x.end));
+    if(!ov) finalArr.push(a);
+  }
+  return {annotations: finalArr, deleted: mergedDel};
+}
+async function ghFetch(url, opts){
+  const headers = Object.assign({
+    'Accept': 'application/vnd.github+json',
+    'Authorization': 'Bearer ' + syncCfg.token
+  }, (opts && opts.headers) || {});
+  const res = await fetch(url, Object.assign({}, opts, {headers}));
+  if(!res.ok){
+    const msg = res.status === 401 ? 'Token 无效或已过期' : res.status === 403 ? 'Token 缺少 gist 权限' : ('HTTP ' + res.status);
+    throw new Error(msg);
+  }
+  return res.json();
+}
+async function connectAndSync(){
+  const tkEl = document.getElementById('nt-sync-token');
+  const gidEl = document.getElementById('nt-sync-gist');
+  const token = tkEl ? tkEl.value.trim() : '';
+  const gistId = gidEl ? gidEl.value.trim() : '';
+  if(!token){ showToast('请先粘贴 GitHub Token'); return; }
+  syncCfg.token = token;
+  if(gistId) syncCfg.gistId = gistId;
+  saveSyncCfg();
+  await syncWithGist(false);
+}
+async function syncWithGist(silent){
+  if(!syncCfg.token || isSyncing) return;
+  isSyncing = true;
+  updateSyncUi('正在同步…');
+  try{
+    let gist = null;
+    if(syncCfg.gistId){
+      try{
+        gist = await ghFetch('https://api.github.com/gists/' + encodeURIComponent(syncCfg.gistId));
+      }catch(e){
+        if(String(e.message).includes('404')) syncCfg.gistId = '';
+        else throw e;
+      }
+    }
+    if(!gist){
+      // Auto-discover existing secret gist containing GIST_FILE
+      const list = await ghFetch('https://api.github.com/gists?per_page=100');
+      const found = Array.isArray(list) ? list.find(g => g.files && g.files[GIST_FILE]) : null;
+      if(found){
+        syncCfg.gistId = found.id;
+        gist = await ghFetch('https://api.github.com/gists/' + encodeURIComponent(found.id));
+      }
+    }
+    let remoteArr = [], remoteDel = {};
+    if(gist && gist.files && gist.files[GIST_FILE]){
+      let rawText = gist.files[GIST_FILE].content || '';
+      if(gist.files[GIST_FILE].truncated && gist.files[GIST_FILE].raw_url){
+        const r2 = await fetch(gist.files[GIST_FILE].raw_url);
+        rawText = await r2.text();
+      }
+      try{
+        const p = JSON.parse(rawText);
+        if(Array.isArray(p)){ remoteArr = p; }
+        else if(p && typeof p === 'object'){
+          remoteArr = Array.isArray(p.annotations) ? p.annotations : [];
+          remoteDel = (p.deleted && typeof p.deleted === 'object') ? p.deleted : {};
+        }
+      }catch(e){}
+    }
+    const merged = mergeAnnotationStates(annotations, deletedMap, remoteArr, remoteDel);
+    annotations = merged.annotations;
+    deletedMap = merged.deleted;
+    rebuildAllAnnotationDom();
+    saveAnnotations(true);
+
+    const payload = JSON.stringify({version: 1, annotations, deleted: deletedMap}, null, 2);
+    const bodyObj = {
+      description: 'Sein und Zeit — Personal Highlights & Notes',
+      files: {[GIST_FILE]: {content: payload}}
+    };
+    if(syncCfg.gistId){
+      await ghFetch('https://api.github.com/gists/' + encodeURIComponent(syncCfg.gistId), {
+        method: 'PATCH',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify(bodyObj)
+      });
+    } else {
+      bodyObj.public = false;
+      const created = await ghFetch('https://api.github.com/gists', {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify(bodyObj)
+      });
+      syncCfg.gistId = created.id;
+    }
+    syncCfg.lastSync = Date.now();
+    isSyncing = false;
+    saveSyncCfg();
+    if(!silent) showToast('云同步完成（共 ' + annotations.length + ' 条）');
+  }catch(err){
+    isSyncing = false;
+    updateSyncUi('同步失败：' + (err && err.message ? err.message : '网络错误'));
+    if(!silent) showToast('同步失败：' + (err && err.message ? err.message : '网络错误'));
+  }
+}
+
 function initAnnotations(){
   annotations = loadAnnotations();
+  deletedMap = loadDeletedMap();
+  syncCfg = loadSyncCfg();
   for(let i = 0; i < annotations.length; i++){
     applyAnnotationToDom(annotations[i]);
   }
   renderNotesSidebar();
+  updateSyncUi();
+  if(syncCfg.token) setTimeout(() => syncWithGist(true), 400);
 
   document.addEventListener('mouseup', ev => {
     if(ev.target.closest('#hl-pop, #hl-edit')) return;
