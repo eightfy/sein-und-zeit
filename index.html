@@ -378,6 +378,104 @@ html.dark .fn-flash{animation:fnFlashDark 1.6s ease-out}
 html.dark mark.hl{background:rgba(42,153,218,.38);color:#ffffff}
 html.dark mark.hl.hl-active{background:#2a99da;color:#ffffff;box-shadow:0 0 0 2px rgba(165,255,255,.45)}
 
+/* ---------- Built-in Lightweight Highlights & Notes ---------- */
+.u-hl{border-radius:2px;padding:0 1px;cursor:pointer;transition:filter .12s}
+.u-hl:hover{filter:brightness(.94)}
+.u-hl-yellow{background:rgba(253,224,71,.46)}
+.u-hl-green{background:rgba(134,239,172,.44)}
+.u-hl-blue{background:rgba(147,197,253,.45)}
+.u-hl-pink{background:rgba(249,168,212,.44)}
+.u-hl.has-note{border-bottom:1.5px dotted rgba(154,91,30,.75)}
+html.dark .u-hl:hover{filter:brightness(1.18)}
+html.dark .u-hl-yellow{background:rgba(234,179,8,.28);color:#e6eef2}
+html.dark .u-hl-green{background:rgba(52,211,153,.24);color:#e6eef2}
+html.dark .u-hl-blue{background:rgba(42,153,218,.34);color:#ffffff}
+html.dark .u-hl-pink{background:rgba(244,114,182,.26);color:#e6eef2}
+html.dark .u-hl.has-note{border-bottom-color:#a5ffffaf}
+
+/* Floating selection toolbar */
+.hl-pop{display:none;position:fixed;z-index:60;background:#1c1a17;color:#fbfaf7;
+        border:1px solid #4a4338;border-radius:7px;padding:.28rem .42rem;
+        box-shadow:0 8px 24px rgba(0,0,0,.3);align-items:center;gap:.28rem;font-size:.76rem}
+.hl-pop.open{display:flex}
+.hl-dot{width:17px;height:17px;border-radius:50%;border:1.5px solid rgba(255,255,255,.45);
+        cursor:pointer;padding:0;transition:transform .1s}
+.hl-dot:hover{transform:scale(1.18)}
+.hl-dot.c-yellow{background:#fde047}
+.hl-dot.c-green{background:#4ade80}
+.hl-dot.c-blue{background:#60a5fa}
+.hl-dot.c-pink{background:#f472b6}
+.hl-dot.sel{box-shadow:0 0 0 2px #fff}
+.hl-sep{width:1px;height:14px;background:#ffffff30;margin:0 .12rem}
+.hl-act{background:none;border:none;color:#fbfaf7;cursor:pointer;padding:.15rem .36rem;
+        border-radius:4px;font:inherit;font-size:.75rem;white-space:nowrap}
+.hl-act:hover{background:#ffffff22}
+
+/* Inline note editor popover */
+.hl-edit{display:none;position:fixed;z-index:65;width:min(320px, calc(100vw - 24px));
+         background:#fffdf9;color:var(--ink);border:1px solid #d5c8b2;border-radius:8px;
+         padding:.65rem .72rem;box-shadow:0 12px 32px rgba(28,26,23,.26);font-size:.8rem}
+.hl-edit.open{display:block}
+.hl-edit-top{display:flex;align-items:center;gap:.35rem;margin-bottom:.45rem}
+.hl-edit-quote{font-size:.74rem;color:#7a6854;margin-bottom:.42rem;padding-left:.45rem;
+               border-left:2px solid #d4c4aa;max-height:3.2em;overflow:hidden;line-height:1.45}
+.hl-edit textarea{width:100%;min-height:72px;resize:vertical;font:inherit;font-size:.8rem;
+                  line-height:1.5;padding:.4rem .5rem;border:1px solid #d4c6af;border-radius:5px;
+                  background:#fff;color:var(--ink);outline:none}
+.hl-edit textarea:focus{border-color:var(--accent)}
+.hl-edit-btns{display:flex;justify-content:flex-end;gap:.38rem;margin-top:.48rem}
+.hl-edit-btns button{border-radius:4px;padding:.22rem .58rem;font:inherit;font-size:.76rem;cursor:pointer}
+.hl-btn-del{background:none;border:1px solid #d9b2ad;color:#a0382e;margin-right:auto}
+.hl-btn-del:hover{background:#fdecea}
+.hl-btn-cancel{background:none;border:1px solid #cdbda4;color:#5a4936}
+.hl-btn-cancel:hover{background:#f1e8da}
+.hl-btn-save{background:var(--accent);border:1px solid var(--accent);color:#fff;font-weight:600}
+.hl-btn-save:hover{filter:brightness(1.08)}
+html.dark .hl-edit{background:#25282c;color:#B3BEC4;border-color:#3c424a;box-shadow:0 14px 36px rgba(0,0,0,.55)}
+html.dark .hl-edit-quote{color:#8dc7e7;border-left-color:#2a99da}
+html.dark .hl-edit textarea{background:#1c1e21;color:#ffffff;border-color:#40464e}
+html.dark .hl-edit textarea:focus{border-color:#2a99da}
+html.dark .hl-btn-del{border-color:#6b3b3b;color:#f28b82}
+html.dark .hl-btn-del:hover{background:#3a2424}
+html.dark .hl-btn-cancel{border-color:#484e56;color:#cce7f8}
+html.dark .hl-btn-cancel:hover{background:#32373e}
+
+/* Sidebar notes tab */
+.nt-tools{display:flex;flex-wrap:wrap;gap:.28rem;padding:.15rem .1rem .5rem;margin-bottom:.38rem;
+          border-bottom:1px dashed #d8ccb8}
+html.dark .nt-tools{border-bottom-color:#363a40}
+.nt-empty{padding:1.4rem .5rem;text-align:center;font-size:.78rem;color:#8a7863;line-height:1.6}
+html.dark .nt-empty{color:#7f8d96}
+.nt-card{background:#fffdf8;border:1px solid #e2d8c7;border-left:3px solid #eab308;
+         border-radius:5px;padding:.46rem .56rem;margin-bottom:.45rem;cursor:pointer;
+         transition:background .12s}
+.nt-card:hover{background:#f9f3e8}
+.nt-card.c-yellow{border-left-color:#eab308}
+.nt-card.c-green{border-left-color:#22c55e}
+.nt-card.c-blue{border-left-color:#3b82f6}
+.nt-card.c-pink{border-left-color:#ec4899}
+.nt-card-meta{display:flex;align-items:center;gap:.3rem;font-size:.7rem;color:#6f5d49;margin-bottom:.22rem}
+.nt-card-meta .nt-acts{margin-left:auto;display:flex;gap:.2rem}
+.nt-card-meta button{background:none;border:none;color:#8c7963;cursor:pointer;padding:0 .22rem;font-size:.74rem;border-radius:3px}
+.nt-card-meta button:hover{background:#eae0cf;color:#2f2216}
+.nt-card-q{font-size:.77rem;color:#3d3328;line-height:1.45;word-break:break-word}
+.nt-card-body{font-size:.77rem;color:#7a410d;background:#faf2e4;padding:.26rem .42rem;
+              border-radius:4px;margin-top:.3rem;line-height:1.45;white-space:pre-wrap;word-break:break-word}
+html.dark .nt-card{background:#2a2d31;border-color:#3b4048}
+html.dark .nt-card:hover{background:#31363c}
+html.dark .nt-card-meta{color:#8dc7e7}
+html.dark .nt-card-meta button{color:#8b979f}
+html.dark .nt-card-meta button:hover{background:#3c424a;color:#ffffff}
+html.dark .nt-card-q{color:#B3BEC4}
+html.dark .nt-card-body{background:#313131;color:#cadbe4}
+
+.sz-toast{position:fixed;bottom:1.2rem;left:50%;transform:translateX(-50%) translateY(16px);
+          background:#1c1a17;color:#fbfaf7;padding:.38rem .85rem;border-radius:20px;
+          font-size:.78rem;opacity:0;pointer-events:none;z-index:80;
+          transition:opacity .18s, transform .18s;box-shadow:0 6px 18px rgba(0,0,0,.28)}
+.sz-toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+html.dark .sz-toast{background:#2a99da;color:#ffffff}
+
 @media(max-width:900px){
   table,tbody,tr,td{display:block;width:100%}
   td.de,td.en{border-right:none;border-bottom:1px dashed #ebe4d7}
@@ -421,7 +519,8 @@ html.dark mark.hl.hl-active{background:#2a99da;color:#ffffff;box-shadow:0 0 0 2p
   <aside id="sidebar" class="sidebar" aria-label="目录与页码导航">
     <div class="sb-tabs">
       <button class="sb-tab active" data-tab="toc" onclick="switchSbTab('toc')">目录</button>
-      <button class="sb-tab" data-tab="pages" onclick="switchSbTab('pages')">页码 (H.1–437)</button>
+      <button class="sb-tab" data-tab="pages" onclick="switchSbTab('pages')">页码</button>
+      <button class="sb-tab" data-tab="notes" onclick="switchSbTab('notes')">笔记<span id="sb-nt-cnt"></span></button>
     </div>
     <div id="sb-toc" class="sb-pane active">
       <div class="sb-tools">
@@ -447,7 +546,44 @@ html.dark mark.hl.hl-active{background:#2a99da;color:#ffffff;box-shadow:0 0 0 2p
 <details class="pg-group"><summary>H. 351 – 400</summary><div class="pg-grid"><a class="pg-btn" id="pgb-351" href="#h-351" onclick="event.preventDefault();jumpHPage(351)" title="H. 351 · § 69 在世的时间性与世界的超越问题">351</a><a class="pg-btn" id="pgb-352" href="#h-352" onclick="event.preventDefault();jumpHPage(352)" title="H. 352 · § 69 在世的时间性与世界的超越问题">352</a><a class="pg-btn" id="pgb-353" href="#h-353" onclick="event.preventDefault();jumpHPage(353)" title="H. 353 · § 69 在世的时间性与世界的超越问题">353</a><a class="pg-btn" id="pgb-354" href="#h-354" onclick="event.preventDefault();jumpHPage(354)" title="H. 354 · § 69 在世的时间性与世界的超越问题">354</a><a class="pg-btn" id="pgb-355" href="#h-355" onclick="event.preventDefault();jumpHPage(355)" title="H. 355 · § 69 在世的时间性与世界的超越问题">355</a><a class="pg-btn" id="pgb-356" href="#h-356" onclick="event.preventDefault();jumpHPage(356)" title="H. 356 · § 69 在世的时间性与世界的超越问题">356</a><a class="pg-btn" id="pgb-357" href="#h-357" onclick="event.preventDefault();jumpHPage(357)" title="H. 357 · § 69 在世的时间性与世界的超越问题">357</a><a class="pg-btn" id="pgb-358" href="#h-358" onclick="event.preventDefault();jumpHPage(358)" title="H. 358 · § 69 在世的时间性与世界的超越问题">358</a><a class="pg-btn" id="pgb-359" href="#h-359" onclick="event.preventDefault();jumpHPage(359)" title="H. 359 · § 69 在世的时间性与世界的超越问题">359</a><a class="pg-btn" id="pgb-360" href="#h-360" onclick="event.preventDefault();jumpHPage(360)" title="H. 360 · § 69 在世的时间性与世界的超越问题">360</a><a class="pg-btn" id="pgb-361" href="#h-361" onclick="event.preventDefault();jumpHPage(361)" title="H. 361 · § 69 在世的时间性与世界的超越问题">361</a><a class="pg-btn" id="pgb-362" href="#h-362" onclick="event.preventDefault();jumpHPage(362)" title="H. 362 · § 69 在世的时间性与世界的超越问题">362</a><a class="pg-btn" id="pgb-363" href="#h-363" onclick="event.preventDefault();jumpHPage(363)" title="H. 363 · § 69 在世的时间性与世界的超越问题">363</a><a class="pg-btn" id="pgb-364" href="#h-364" onclick="event.preventDefault();jumpHPage(364)" title="H. 364 · § 69 在世的时间性与世界的超越问题">364</a><a class="pg-btn" id="pgb-365" href="#h-365" onclick="event.preventDefault();jumpHPage(365)" title="H. 365 · § 69 在世的时间性与世界的超越问题">365</a><a class="pg-btn" id="pgb-366" href="#h-366" onclick="event.preventDefault();jumpHPage(366)" title="H. 366 · § 69 在世的时间性与世界的超越问题">366</a><a class="pg-btn" id="pgb-367" href="#h-367" onclick="event.preventDefault();jumpHPage(367)" title="H. 367 · § 70 此在式空间性的时间性">367</a><a class="pg-btn" id="pgb-368" href="#h-368" onclick="event.preventDefault();jumpHPage(368)" title="H. 368 · § 70 此在式空间性的时间性">368</a><a class="pg-btn" id="pgb-369" href="#h-369" onclick="event.preventDefault();jumpHPage(369)" title="H. 369 · § 70 此在式空间性的时间性">369</a><a class="pg-btn" id="pgb-370" href="#h-370" onclick="event.preventDefault();jumpHPage(370)" title="H. 370 · § 71 此在日常状态的时间性意义">370</a><a class="pg-btn" id="pgb-371" href="#h-371" onclick="event.preventDefault();jumpHPage(371)" title="H. 371 · § 71 此在日常状态的时间性意义">371</a><a class="pg-btn" id="pgb-372" href="#h-372" onclick="event.preventDefault();jumpHPage(372)" title="H. 372 · § 72 历史问题的生存论存在论解说">372</a><a class="pg-btn" id="pgb-373" href="#h-373" onclick="event.preventDefault();jumpHPage(373)" title="H. 373 · § 72 历史问题的生存论存在论解说">373</a><a class="pg-btn" id="pgb-374" href="#h-374" onclick="event.preventDefault();jumpHPage(374)" title="H. 374 · § 72 历史问题的生存论存在论解说">374</a><a class="pg-btn" id="pgb-375" href="#h-375" onclick="event.preventDefault();jumpHPage(375)" title="H. 375 · § 72 历史问题的生存论存在论解说">375</a><a class="pg-btn" id="pgb-376" href="#h-376" onclick="event.preventDefault();jumpHPage(376)" title="H. 376 · § 72 历史问题的生存论存在论解说">376</a><a class="pg-btn" id="pgb-377" href="#h-377" onclick="event.preventDefault();jumpHPage(377)" title="H. 377 · § 72 历史问题的生存论存在论解说">377</a><a class="pg-btn" id="pgb-378" href="#h-378" onclick="event.preventDefault();jumpHPage(378)" title="H. 378 · § 73 流俗的历史领会与此在的演历">378</a><a class="pg-btn" id="pgb-379" href="#h-379" onclick="event.preventDefault();jumpHPage(379)" title="H. 379 · § 73 流俗的历史领会与此在的演历">379</a><a class="pg-btn" id="pgb-380" href="#h-380" onclick="event.preventDefault();jumpHPage(380)" title="H. 380 · § 73 流俗的历史领会与此在的演历">380</a><a class="pg-btn" id="pgb-381" href="#h-381" onclick="event.preventDefault();jumpHPage(381)" title="H. 381 · § 73 流俗的历史领会与此在的演历">381</a><a class="pg-btn" id="pgb-382" href="#h-382" onclick="event.preventDefault();jumpHPage(382)" title="H. 382 · § 73 流俗的历史领会与此在的演历">382</a><a class="pg-btn" id="pgb-383" href="#h-383" onclick="event.preventDefault();jumpHPage(383)" title="H. 383 · § 74 历史性的基本建构">383</a><a class="pg-btn" id="pgb-384" href="#h-384" onclick="event.preventDefault();jumpHPage(384)" title="H. 384 · § 74 历史性的基本建构">384</a><a class="pg-btn" id="pgb-385" href="#h-385" onclick="event.preventDefault();jumpHPage(385)" title="H. 385 · § 74 历史性的基本建构">385</a><a class="pg-btn" id="pgb-386" href="#h-386" onclick="event.preventDefault();jumpHPage(386)" title="H. 386 · § 74 历史性的基本建构">386</a><a class="pg-btn" id="pgb-387" href="#h-387" onclick="event.preventDefault();jumpHPage(387)" title="H. 387 · § 74 历史性的基本建构">387</a><a class="pg-btn" id="pgb-388" href="#h-388" onclick="event.preventDefault();jumpHPage(388)" title="H. 388 · § 75 此在的历史性与世界历史">388</a><a class="pg-btn" id="pgb-389" href="#h-389" onclick="event.preventDefault();jumpHPage(389)" title="H. 389 · § 75 此在的历史性与世界历史">389</a><a class="pg-btn" id="pgb-390" href="#h-390" onclick="event.preventDefault();jumpHPage(390)" title="H. 390 · § 75 此在的历史性与世界历史">390</a><a class="pg-btn" id="pgb-391" href="#h-391" onclick="event.preventDefault();jumpHPage(391)" title="H. 391 · § 75 此在的历史性与世界历史">391</a><a class="pg-btn" id="pgb-392" href="#h-392" onclick="event.preventDefault();jumpHPage(392)" title="H. 392 · § 75 此在的历史性与世界历史">392</a><a class="pg-btn" id="pgb-393" href="#h-393" onclick="event.preventDefault();jumpHPage(393)" title="H. 393 · § 76 历史学在此在历史性中的生存论源头">393</a><a class="pg-btn" id="pgb-394" href="#h-394" onclick="event.preventDefault();jumpHPage(394)" title="H. 394 · § 76 历史学在此在历史性中的生存论源头">394</a><a class="pg-btn" id="pgb-395" href="#h-395" onclick="event.preventDefault();jumpHPage(395)" title="H. 395 · § 76 历史学在此在历史性中的生存论源头">395</a><a class="pg-btn" id="pgb-396" href="#h-396" onclick="event.preventDefault();jumpHPage(396)" title="H. 396 · § 76 历史学在此在历史性中的生存论源头">396</a><a class="pg-btn" id="pgb-397" href="#h-397" onclick="event.preventDefault();jumpHPage(397)" title="H. 397 · § 76 历史学在此在历史性中的生存论源头">397</a><a class="pg-btn" id="pgb-398" href="#h-398" onclick="event.preventDefault();jumpHPage(398)" title="H. 398 · § 77 此处对历史性问题的讲解与狄尔泰的研究及约克伯…">398</a><a class="pg-btn" id="pgb-399" href="#h-399" onclick="event.preventDefault();jumpHPage(399)" title="H. 399 · § 77 此处对历史性问题的讲解与狄尔泰的研究及约克伯…">399</a><a class="pg-btn" id="pgb-400" href="#h-400" onclick="event.preventDefault();jumpHPage(400)" title="H. 400 · § 77 此处对历史性问题的讲解与狄尔泰的研究及约克伯…">400</a></div></details>
 <details class="pg-group"><summary>H. 401 – 437</summary><div class="pg-grid"><a class="pg-btn" id="pgb-401" href="#h-401" onclick="event.preventDefault();jumpHPage(401)" title="H. 401 · § 77 此处对历史性问题的讲解与狄尔泰的研究及约克伯…">401</a><a class="pg-btn" id="pgb-402" href="#h-402" onclick="event.preventDefault();jumpHPage(402)" title="H. 402 · § 77 此处对历史性问题的讲解与狄尔泰的研究及约克伯…">402</a><a class="pg-btn" id="pgb-403" href="#h-403" onclick="event.preventDefault();jumpHPage(403)" title="H. 403 · § 77 此处对历史性问题的讲解与狄尔泰的研究及约克伯…">403</a><a class="pg-btn" id="pgb-404" href="#h-404" onclick="event.preventDefault();jumpHPage(404)" title="H. 404 · § 78 前面的此在时间性分析之不充分">404</a><a class="pg-btn" id="pgb-405" href="#h-405" onclick="event.preventDefault();jumpHPage(405)" title="H. 405 · § 78 前面的此在时间性分析之不充分">405</a><a class="pg-btn" id="pgb-406" href="#h-406" onclick="event.preventDefault();jumpHPage(406)" title="H. 406 · § 79 此在的时间性与对时间的操劳">406</a><a class="pg-btn" id="pgb-407" href="#h-407" onclick="event.preventDefault();jumpHPage(407)" title="H. 407 · § 79 此在的时间性与对时间的操劳">407</a><a class="pg-btn" id="pgb-408" href="#h-408" onclick="event.preventDefault();jumpHPage(408)" title="H. 408 · § 79 此在的时间性与对时间的操劳">408</a><a class="pg-btn" id="pgb-409" href="#h-409" onclick="event.preventDefault();jumpHPage(409)" title="H. 409 · § 79 此在的时间性与对时间的操劳">409</a><a class="pg-btn" id="pgb-410" href="#h-410" onclick="event.preventDefault();jumpHPage(410)" title="H. 410 · § 79 此在的时间性与对时间的操劳">410</a><a class="pg-btn" id="pgb-411" href="#h-411" onclick="event.preventDefault();jumpHPage(411)" title="H. 411 · § 80 被操劳的时间与时间内状态">411</a><a class="pg-btn" id="pgb-412" href="#h-412" onclick="event.preventDefault();jumpHPage(412)" title="H. 412 · § 80 被操劳的时间与时间内状态">412</a><a class="pg-btn" id="pgb-413" href="#h-413" onclick="event.preventDefault();jumpHPage(413)" title="H. 413 · § 80 被操劳的时间与时间内状态">413</a><a class="pg-btn" id="pgb-414" href="#h-414" onclick="event.preventDefault();jumpHPage(414)" title="H. 414 · § 80 被操劳的时间与时间内状态">414</a><a class="pg-btn" id="pgb-415" href="#h-415" onclick="event.preventDefault();jumpHPage(415)" title="H. 415 · § 80 被操劳的时间与时间内状态">415</a><a class="pg-btn" id="pgb-416" href="#h-416" onclick="event.preventDefault();jumpHPage(416)" title="H. 416 · § 80 被操劳的时间与时间内状态">416</a><a class="pg-btn" id="pgb-417" href="#h-417" onclick="event.preventDefault();jumpHPage(417)" title="H. 417 · § 80 被操劳的时间与时间内状态">417</a><a class="pg-btn" id="pgb-418" href="#h-418" onclick="event.preventDefault();jumpHPage(418)" title="H. 418 · § 80 被操劳的时间与时间内状态">418</a><a class="pg-btn" id="pgb-419" href="#h-419" onclick="event.preventDefault();jumpHPage(419)" title="H. 419 · § 80 被操劳的时间与时间内状态">419</a><a class="pg-btn" id="pgb-420" href="#h-420" onclick="event.preventDefault();jumpHPage(420)" title="H. 420 · § 80 被操劳的时间与时间内状态">420</a><a class="pg-btn" id="pgb-421" href="#h-421" onclick="event.preventDefault();jumpHPage(421)" title="H. 421 · § 81 时间内状态与流俗时间概念的发生">421</a><a class="pg-btn" id="pgb-422" href="#h-422" onclick="event.preventDefault();jumpHPage(422)" title="H. 422 · § 81 时间内状态与流俗时间概念的发生">422</a><a class="pg-btn" id="pgb-423" href="#h-423" onclick="event.preventDefault();jumpHPage(423)" title="H. 423 · § 81 时间内状态与流俗时间概念的发生">423</a><a class="pg-btn" id="pgb-424" href="#h-424" onclick="event.preventDefault();jumpHPage(424)" title="H. 424 · § 81 时间内状态与流俗时间概念的发生">424</a><a class="pg-btn" id="pgb-425" href="#h-425" onclick="event.preventDefault();jumpHPage(425)" title="H. 425 · § 81 时间内状态与流俗时间概念的发生">425</a><a class="pg-btn" id="pgb-426" href="#h-426" onclick="event.preventDefault();jumpHPage(426)" title="H. 426 · § 81 时间内状态与流俗时间概念的发生">426</a><a class="pg-btn" id="pgb-427" href="#h-427" onclick="event.preventDefault();jumpHPage(427)" title="H. 427 · § 81 时间内状态与流俗时间概念的发生">427</a><a class="pg-btn" id="pgb-428" href="#h-428" onclick="event.preventDefault();jumpHPage(428)" title="H. 428 · § 82 针对黑格尔对时间与精神的关系的看法崭露出时间…">428</a><a class="pg-btn" id="pgb-429" href="#h-429" onclick="event.preventDefault();jumpHPage(429)" title="H. 429 · § 82 针对黑格尔对时间与精神的关系的看法崭露出时间…">429</a><a class="pg-btn" id="pgb-430" href="#h-430" onclick="event.preventDefault();jumpHPage(430)" title="H. 430 · § 82 针对黑格尔对时间与精神的关系的看法崭露出时间…">430</a><a class="pg-btn" id="pgb-431" href="#h-431" onclick="event.preventDefault();jumpHPage(431)" title="H. 431 · § 82 针对黑格尔对时间与精神的关系的看法崭露出时间…">431</a><a class="pg-btn" id="pgb-432" href="#h-431" onclick="event.preventDefault();jumpHPage(432)" title="H. 432 · § 82 针对黑格尔对时间与精神的关系的看法崭露出时间…">432</a><a class="pg-btn" id="pgb-433" href="#h-433" onclick="event.preventDefault();jumpHPage(433)" title="H. 433 · § 82 针对黑格尔对时间与精神的关系的看法崭露出时间…">433</a><a class="pg-btn" id="pgb-434" href="#h-434" onclick="event.preventDefault();jumpHPage(434)" title="H. 434 · § 82 针对黑格尔对时间与精神的关系的看法崭露出时间…">434</a><a class="pg-btn" id="pgb-435" href="#h-435" onclick="event.preventDefault();jumpHPage(435)" title="H. 435 · § 82 针对黑格尔对时间与精神的关系的看法崭露出时间…">435</a><a class="pg-btn" id="pgb-436" href="#h-436" onclick="event.preventDefault();jumpHPage(436)" title="H. 436 · § 83 生存论时间性上的此在分析与基础存在论上的一般…">436</a><a class="pg-btn" id="pgb-437" href="#h-437" onclick="event.preventDefault();jumpHPage(437)" title="H. 437 · § 83 生存论时间性上的此在分析与基础存在论上的一般…">437</a></div></details>
     </div>
+    <div id="sb-notes" class="sb-pane">
+      <div class="nt-tools">
+        <button class="sb-mini-btn" onclick="exportNotesMarkdown()" title="导出为 Markdown（可直接导入 Obsidian）">导出 MD</button>
+        <button class="sb-mini-btn" onclick="exportNotesJson()" title="导出 JSON 备份文件">备份 JSON</button>
+        <button class="sb-mini-btn" onclick="triggerImportNotes()" title="从 JSON 备份导入合并">导入</button>
+        <input id="nt-import-file" type="file" accept=".json,application/json" style="display:none" onchange="handleImportNotes(event)">
+      </div>
+      <div id="nt-list"></div>
+    </div>
   </aside>
+
+  <div id="hl-pop" class="hl-pop" role="toolbar" aria-label="划词工具栏">
+    <button class="hl-dot c-yellow" onclick="createHighlight('yellow',false)" title="黄色高亮"></button>
+    <button class="hl-dot c-green" onclick="createHighlight('green',false)" title="绿色高亮"></button>
+    <button class="hl-dot c-blue" onclick="createHighlight('blue',false)" title="蓝色高亮"></button>
+    <button class="hl-dot c-pink" onclick="createHighlight('pink',false)" title="粉色高亮"></button>
+    <span class="hl-sep"></span>
+    <button class="hl-act" onclick="createHighlight('yellow',true)" title="高亮并写批注">✎ 批注</button>
+    <button class="hl-act" onclick="copySelectionQuote()" title="复制带章节与页码的引文">引文</button>
+  </div>
+
+  <div id="hl-edit" class="hl-edit" role="dialog" aria-label="编辑批注">
+    <div class="hl-edit-top">
+      <button class="hl-dot c-yellow" data-c="yellow" onclick="setEditColor('yellow')" title="黄色"></button>
+      <button class="hl-dot c-green" data-c="green" onclick="setEditColor('green')" title="绿色"></button>
+      <button class="hl-dot c-blue" data-c="blue" onclick="setEditColor('blue')" title="蓝色"></button>
+      <button class="hl-dot c-pink" data-c="pink" onclick="setEditColor('pink')" title="粉色"></button>
+    </div>
+    <div id="hl-edit-quote" class="hl-edit-quote"></div>
+    <textarea id="hl-edit-ta" placeholder="写下批注或想法… (⌘/Ctrl+Enter 保存)"></textarea>
+    <div class="hl-edit-btns">
+      <button class="hl-btn-del" onclick="deleteEditNote()">删除</button>
+      <button class="hl-btn-cancel" onclick="hideHlEdit()">取消</button>
+      <button class="hl-btn-save" onclick="saveEditNote()">保存</button>
+    </div>
+  </div>
+
+  <div id="sz-toast" class="sz-toast" aria-live="polite"></div>
 
   <main id="main" class="main">
     <table>
@@ -3516,10 +3652,424 @@ function toggleTheme(ev){
   applyTheme(next);
 }
 
+/* ---------- Built-in Lightweight Highlights & Notes (localStorage) ---------- */
+const AN_KEY = 'sz-annotations-v1';
+let annotations = [];
+let pendingSel = null;   // {sid, col, h, sec, start, end, quote, rect}
+let editingAnId = null;
+let editingColor = 'yellow';
+let selChangeTimer = null;
+let toastTimer = null;
+
+function showToast(msg){
+  const el = document.getElementById('sz-toast');
+  if(!el) return;
+  el.textContent = msg;
+  el.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => el.classList.remove('show'), 1800);
+}
+function loadAnnotations(){
+  try{
+    const raw = localStorage.getItem(AN_KEY);
+    const arr = raw ? JSON.parse(raw) : [];
+    return Array.isArray(arr) ? arr : [];
+  }catch(e){ return []; }
+}
+function saveAnnotations(){
+  try{ localStorage.setItem(AN_KEY, JSON.stringify(annotations)); }catch(e){}
+  renderNotesSidebar();
+}
+function getCellBody(sid, col){
+  const tr = document.getElementById(sid);
+  return tr ? tr.querySelector('td.' + col + ' .seg-body') : null;
+}
+function collectCleanNodesForAn(container){
+  return collectSearchTextNodes(container);
+}
+function getSelectionInfo(){
+  const sel = window.getSelection();
+  if(!sel || sel.isCollapsed || !sel.rangeCount) return null;
+  const range = sel.getRangeAt(0);
+  const startNode = range.startContainer;
+  const endNode = range.endContainer;
+  const sEl = startNode.nodeType === 3 ? startNode.parentElement : startNode;
+  const eEl = endNode.nodeType === 3 ? endNode.parentElement : endNode;
+  if(!sEl || !eEl) return null;
+  const cell = sEl.closest('.seg-body');
+  if(!cell || cell !== eEl.closest('.seg-body')) return null;
+  const td = cell.closest('td');
+  const tr = cell.closest('tr.seg');
+  if(!td || !tr) return null;
+  const col = td.classList.contains('de') ? 'de' : td.classList.contains('en') ? 'en' : 'zh';
+  const nodes = collectCleanNodesForAn(cell);
+  let off = 0, startOff = -1, endOff = -1;
+  let quoteParts = [];
+  for(let i = 0; i < nodes.length; i++){
+    const tn = nodes[i];
+    const len = tn.nodeValue.length;
+    if(range.intersectsNode(tn)){
+      const s = (tn === startNode) ? range.startOffset : 0;
+      const e = (tn === endNode) ? range.endOffset : len;
+      if(e > s){
+        if(startOff === -1) startOff = off + s;
+        endOff = off + e;
+        quoteParts.push(tn.nodeValue.slice(s, e));
+      }
+    }
+    off += len;
+  }
+  const quote = quoteParts.join('').trim();
+  if(startOff < 0 || endOff <= startOff || !quote) return null;
+  const rect = range.getBoundingClientRect();
+  return {
+    sid: tr.id,
+    col: col,
+    h: tr.dataset.h || '1',
+    sec: tr.dataset.sec || '0',
+    start: startOff,
+    end: endOff,
+    quote: quote,
+    rect: rect
+  };
+}
+function applyAnnotationToDom(an){
+  const cell = getCellBody(an.sid, an.col);
+  if(!cell) return;
+  const nodes = collectCleanNodesForAn(cell);
+  // First verify offset matches quote if possible; fallback to indexOf(quote)
+  let full = '';
+  for(let i = 0; i < nodes.length; i++) full += nodes[i].nodeValue;
+  let s = an.start, e = an.end;
+  if(full.slice(s, e).trim() !== an.quote.trim()){
+    const idx = full.indexOf(an.quote);
+    if(idx === -1) return;
+    s = idx;
+    e = idx + an.quote.length;
+  }
+  let off = 0;
+  for(let i = 0; i < nodes.length; i++){
+    const tn = nodes[i];
+    const len = tn.nodeValue.length;
+    const nStart = off, nEnd = off + len;
+    off = nEnd;
+    if(nEnd <= s || nStart >= e) continue;
+    const localS = Math.max(0, s - nStart);
+    const localE = Math.min(len, e - nStart);
+    if(localE <= localS) continue;
+    const txt = tn.nodeValue;
+    const frag = document.createDocumentFragment();
+    if(localS > 0) frag.appendChild(document.createTextNode(txt.slice(0, localS)));
+    const sp = document.createElement('span');
+    sp.className = 'u-hl u-hl-' + (an.color || 'yellow') + (an.note ? ' has-note' : '');
+    sp.dataset.anid = an.id;
+    if(an.note) sp.title = an.note;
+    sp.textContent = txt.slice(localS, localE);
+    frag.appendChild(sp);
+    if(localE < len) frag.appendChild(document.createTextNode(txt.slice(localE)));
+    tn.parentNode.replaceChild(frag, tn);
+  }
+}
+function removeAnnotationFromDom(anId){
+  const spans = document.querySelectorAll('span.u-hl[data-anid="' + anId + '"]');
+  const touched = new Set();
+  spans.forEach(sp => {
+    const p = sp.parentNode;
+    if(!p) return;
+    while(sp.firstChild) p.insertBefore(sp.firstChild, sp);
+    p.removeChild(sp);
+    touched.add(p);
+  });
+  touched.forEach(p => p.normalize());
+}
+function updateAnnotationDomStyle(an){
+  document.querySelectorAll('span.u-hl[data-anid="' + an.id + '"]').forEach(sp => {
+    sp.className = 'u-hl u-hl-' + (an.color || 'yellow') + (an.note ? ' has-note' : '');
+    sp.title = an.note || '';
+  });
+}
+function hideHlPop(){
+  const pop = document.getElementById('hl-pop');
+  if(pop) pop.classList.remove('open');
+}
+function hideHlEdit(){
+  const ed = document.getElementById('hl-edit');
+  if(ed) ed.classList.remove('open');
+  editingAnId = null;
+}
+function positionFloatingBox(box, rect, preferAbove){
+  box.classList.add('open');
+  const bw = box.offsetWidth || 240;
+  const bh = box.offsetHeight || 40;
+  let left = rect.left + rect.width / 2 - bw / 2;
+  left = Math.max(10, Math.min(window.innerWidth - bw - 10, left));
+  let top = preferAbove ? (rect.top - bh - 10) : (rect.bottom + 8);
+  if(top < 54) top = rect.bottom + 10;
+  if(top + bh > window.innerHeight - 10) top = Math.max(54, window.innerHeight - bh - 10);
+  box.style.left = Math.round(left) + 'px';
+  box.style.top = Math.round(top) + 'px';
+}
+function checkSelectionPop(){
+  const info = getSelectionInfo();
+  if(!info){ hideHlPop(); pendingSel = null; return; }
+  pendingSel = info;
+  const pop = document.getElementById('hl-pop');
+  positionFloatingBox(pop, info.rect, true);
+}
+function createHighlight(color, openEditor){
+  if(!pendingSel) return;
+  const info = pendingSel;
+  // Prevent overlapping highlight inside the same (sid, col)
+  const overlap = annotations.find(a => a.sid === info.sid && a.col === info.col && !(info.end <= a.start || info.start >= a.end));
+  if(overlap){
+    hideHlPop();
+    window.getSelection().removeAllRanges();
+    openEditPopover(overlap.id, info.rect);
+    showToast('该处已有划线，已打开编辑');
+    return;
+  }
+  const an = {
+    id: 'an-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 6),
+    sid: info.sid,
+    col: info.col,
+    h: info.h,
+    sec: info.sec,
+    start: info.start,
+    end: info.end,
+    quote: info.quote,
+    color: color || 'yellow',
+    note: '',
+    createdAt: Date.now()
+  };
+  annotations.push(an);
+  applyAnnotationToDom(an);
+  saveAnnotations();
+  hideHlPop();
+  window.getSelection().removeAllRanges();
+  if(openEditor){
+    openEditPopover(an.id, info.rect);
+  } else {
+    showToast('已保存划线');
+  }
+}
+function copySelectionQuote(){
+  if(!pendingSel) return;
+  const info = pendingSel;
+  const secLbl = SEC_TITLES[info.sec] || ('§ ' + info.sec);
+  const text = '「' + info.quote + '」（《存在与时间》，' + secLbl + '，H. ' + info.h + '）';
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(() => showToast('已复制带页码引文'));
+  } else {
+    const ta = document.createElement('textarea');
+    ta.value = text; document.body.appendChild(ta); ta.select();
+    document.execCommand('copy'); document.body.removeChild(ta);
+    showToast('已复制带页码引文');
+  }
+  hideHlPop();
+}
+function openEditPopover(anId, anchorRect){
+  const an = annotations.find(a => a.id === anId);
+  if(!an) return;
+  editingAnId = anId;
+  editingColor = an.color || 'yellow';
+  const ed = document.getElementById('hl-edit');
+  document.getElementById('hl-edit-quote').textContent = an.quote.length > 90 ? an.quote.slice(0, 90) + '…' : an.quote;
+  const ta = document.getElementById('hl-edit-ta');
+  ta.value = an.note || '';
+  ed.querySelectorAll('.hl-dot').forEach(b => b.classList.toggle('sel', b.dataset.c === editingColor));
+  let rect = anchorRect;
+  if(!rect){
+    const sp = document.querySelector('span.u-hl[data-anid="' + anId + '"]');
+    rect = sp ? sp.getBoundingClientRect() : {left: window.innerWidth/2, top: 140, width: 0, bottom: 160};
+  }
+  positionFloatingBox(ed, rect, false);
+  setTimeout(() => ta.focus(), 20);
+}
+function setEditColor(c){
+  editingColor = c;
+  document.querySelectorAll('#hl-edit .hl-dot').forEach(b => b.classList.toggle('sel', b.dataset.c === c));
+  const an = annotations.find(a => a.id === editingAnId);
+  if(an){
+    an.color = c;
+    updateAnnotationDomStyle(an);
+    saveAnnotations();
+  }
+}
+function saveEditNote(){
+  const an = annotations.find(a => a.id === editingAnId);
+  if(!an){ hideHlEdit(); return; }
+  an.color = editingColor;
+  an.note = document.getElementById('hl-edit-ta').value.trim();
+  updateAnnotationDomStyle(an);
+  saveAnnotations();
+  hideHlEdit();
+  showToast('批注已保存');
+}
+function deleteEditNote(anId){
+  const targetId = anId || editingAnId;
+  if(!targetId) return;
+  annotations = annotations.filter(a => a.id !== targetId);
+  removeAnnotationFromDom(targetId);
+  saveAnnotations();
+  if(editingAnId === targetId) hideHlEdit();
+  showToast('已删除划线');
+}
+function jumpToAnnotation(anId){
+  const an = annotations.find(a => a.id === anId);
+  if(!an) return;
+  const tr = document.getElementById(an.sid);
+  if(tr && tr.classList.contains('hidden-row')) unfilterAll();
+  const sp = document.querySelector('span.u-hl[data-anid="' + anId + '"]') || tr;
+  if(sp){
+    sp.scrollIntoView({behavior:'smooth', block:'center'});
+    flashEl(sp);
+  }
+  closeSidebarMobile();
+}
+function renderNotesSidebar(){
+  const badge = document.getElementById('sb-nt-cnt');
+  if(badge) badge.textContent = annotations.length ? (' (' + annotations.length + ')') : '';
+  const box = document.getElementById('nt-list');
+  if(!box) return;
+  if(!annotations.length){
+    box.innerHTML = '<div class="nt-empty">在正文中选中任意德/英/中词句，即可弹出荧光笔与批注栏。<br>所有划线与笔记自动保存在本机浏览器中。</div>';
+    return;
+  }
+  const sorted = annotations.slice().sort((a, b) => a.sid.localeCompare(b.sid) || a.start - b.start);
+  const parts = [];
+  for(let i = 0; i < sorted.length; i++){
+    const an = sorted[i];
+    const secLbl = SEC_TITLES[an.sec] || ('§ ' + an.sec);
+    const q = an.quote.length > 110 ? an.quote.slice(0, 110) + '…' : an.quote;
+    parts.push(
+      '<div class="nt-card c-' + (an.color || 'yellow') + '" onclick="jumpToAnnotation(\'' + an.id + '\')">' +
+        '<div class="nt-card-meta">' +
+          '<span>' + escHtml(secLbl) + '</span>' +
+          '<span>H.' + escHtml(String(an.h)) + '</span>' +
+          '<span>' + an.col.toUpperCase() + '</span>' +
+          '<span class="nt-acts">' +
+            '<button title="编辑批注" onclick="event.stopPropagation();openEditPopover(\'' + an.id + '\')">✎</button>' +
+            '<button title="删除" onclick="event.stopPropagation();deleteEditNote(\'' + an.id + '\')">×</button>' +
+          '</span>' +
+        '</div>' +
+        '<div class="nt-card-q">' + escHtml(q) + '</div>' +
+        (an.note ? '<div class="nt-card-body">' + escHtml(an.note) + '</div>' : '') +
+      '</div>'
+    );
+  }
+  box.innerHTML = parts.join('');
+}
+function downloadFile(filename, content, mime){
+  const blob = new Blob([content], {type: mime});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url; a.download = filename;
+  document.body.appendChild(a); a.click();
+  document.body.removeChild(a);
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+function exportNotesMarkdown(){
+  if(!annotations.length){ showToast('还没有划线或笔记'); return; }
+  const sorted = annotations.slice().sort((a, b) => a.sid.localeCompare(b.sid) || a.start - b.start);
+  const lines = ['# 《存在与时间》三语精读笔记', ''];
+  let lastSec = null;
+  for(let i = 0; i < sorted.length; i++){
+    const an = sorted[i];
+    if(an.sec !== lastSec){
+      lastSec = an.sec;
+      lines.push('## ' + (SEC_TITLES[an.sec] || ('§ ' + an.sec)), '');
+    }
+    lines.push('> ' + an.quote.replace(/\n+/g, ' ') + '  ');
+    lines.push('> —— H. ' + an.h + ' (' + an.col.toUpperCase() + ')');
+    if(an.note) lines.push('', an.note);
+    lines.push('');
+  }
+  downloadFile('存在与时间-精读笔记.md', lines.join('\n'), 'text/markdown;charset=utf-8');
+  showToast('已导出 Markdown 笔记');
+}
+function exportNotesJson(){
+  if(!annotations.length){ showToast('还没有划线或笔记'); return; }
+  downloadFile('sein-und-zeit-notes.json', JSON.stringify(annotations, null, 2), 'application/json;charset=utf-8');
+  showToast('已导出 JSON 备份');
+}
+function triggerImportNotes(){
+  const inp = document.getElementById('nt-import-file');
+  if(inp){ inp.value = ''; inp.click(); }
+}
+function handleImportNotes(ev){
+  const file = ev.target.files && ev.target.files[0];
+  if(!file) return;
+  const reader = new FileReader();
+  reader.onload = () => {
+    try{
+      const arr = JSON.parse(reader.result);
+      if(!Array.isArray(arr)) throw new Error('invalid');
+      const existing = new Set(annotations.map(a => a.id));
+      let added = 0;
+      arr.forEach(an => {
+        if(!an || !an.sid || !an.col || !an.quote || existing.has(an.id)) return;
+        const overlap = annotations.find(a => a.sid === an.sid && a.col === an.col && !(an.end <= a.start || an.start >= a.end));
+        if(overlap) return;
+        annotations.push(an);
+        applyAnnotationToDom(an);
+        existing.add(an.id);
+        added++;
+      });
+      saveAnnotations();
+      showToast('已导入 ' + added + ' 条划线/笔记');
+    }catch(e){
+      showToast('导入失败：JSON 格式不正确');
+    }
+  };
+  reader.readAsText(file, 'utf-8');
+}
+function initAnnotations(){
+  annotations = loadAnnotations();
+  for(let i = 0; i < annotations.length; i++){
+    applyAnnotationToDom(annotations[i]);
+  }
+  renderNotesSidebar();
+
+  document.addEventListener('mouseup', ev => {
+    if(ev.target.closest('#hl-pop, #hl-edit')) return;
+    setTimeout(checkSelectionPop, 10);
+  });
+  document.addEventListener('selectionchange', () => {
+    clearTimeout(selChangeTimer);
+    selChangeTimer = setTimeout(() => {
+      if(isMobileViewport()) checkSelectionPop();
+    }, 260);
+  });
+  document.addEventListener('click', ev => {
+    const hl = ev.target.closest('span.u-hl');
+    if(hl && !ev.target.closest('a.fn-ref')){
+      const sel = window.getSelection();
+      if(sel && !sel.isCollapsed) return;
+      ev.stopPropagation();
+      hideHlPop();
+      openEditPopover(hl.dataset.anid, hl.getBoundingClientRect());
+      return;
+    }
+    if(!ev.target.closest('#hl-pop, #hl-edit')){
+      hideHlPop();
+      hideHlEdit();
+    }
+  });
+  document.getElementById('hl-edit-ta').addEventListener('keydown', ev => {
+    if((ev.metaKey || ev.ctrlKey) && ev.key === 'Enter'){
+      ev.preventDefault();
+      saveEditNote();
+    } else if(ev.key === 'Escape'){
+      hideHlEdit();
+    }
+  });
+}
+
 window.addEventListener('scroll', scheduleVisibleHighlightSync, {passive: true});
 window.addEventListener('DOMContentLoaded', () => {
   initTheme();
   initSidebar();
   initScrollSpy();
+  initAnnotations();
 });
 </script><!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "b09b198f1bdf46bdbd7a20e8b4661363"}'></script><!-- End Cloudflare Web Analytics --></body></html>
