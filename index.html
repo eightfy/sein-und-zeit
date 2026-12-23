@@ -455,9 +455,20 @@ html.dark .sb-mini-btn.sync-on{border-color:#34d399;color:#a5ffffaf}
 .nt-sync-help{font-size:.69rem;color:#82705b;line-height:1.45;margin-bottom:.38rem}
 .nt-sync-help a{color:var(--accent);text-decoration:underline}
 .nt-sync-btns{display:flex;gap:.32rem}
-.nt-sync-btns button{flex:1;padding:.22rem .35rem;border-radius:4px;font:inherit;font-size:.72rem;cursor:pointer}
+.nt-sync-btns button{flex:1;padding:.24rem .35rem;border-radius:4px;font:inherit;font-size:.72rem;cursor:pointer}
 .nt-sync-go{background:var(--accent);border:1px solid var(--accent);color:#fff;font-weight:600}
 .nt-sync-off{background:none;border:1px solid #cbbda6;color:#6e5b47}
+.gh-login-btn{width:100%;display:inline-flex;align-items:center;justify-content:center;gap:.4rem;
+              background:#24292f;color:#ffffff;border:1px solid #24292f;border-radius:5px;
+              padding:.38rem .6rem;font:inherit;font-size:.77rem;font-weight:600;cursor:pointer;
+              margin-bottom:.42rem;transition:filter .12s}
+.gh-login-btn:hover{filter:brightness(1.16)}
+.gh-login-btn svg{width:15px;height:15px;fill:currentColor;flex-shrink:0}
+.nt-adv{margin-top:.38rem;font-size:.7rem}
+.nt-adv summary{cursor:pointer;color:#82705b;user-select:none;padding:.12rem 0}
+.nt-adv[open] summary{margin-bottom:.32rem}
+html.dark .gh-login-btn{background:#2a99da;border-color:#2a99da;color:#ffffff}
+html.dark .nt-adv summary{color:#8b979f}
 html.dark .nt-sync-box{background:#1f2226;border-color:#383e46;color:#B3BEC4}
 html.dark .nt-sync-box input{background:#16181a;border-color:#40464e;color:#ffffff}
 html.dark .nt-sync-help{color:#8b979f}
@@ -574,16 +585,24 @@ html.dark .sz-toast{background:#2a99da;color:#ffffff}
         <input id="nt-import-file" type="file" accept=".json,application/json" style="display:none" onchange="handleImportNotes(event)">
       </div>
       <div id="nt-sync-box" class="nt-sync-box">
-        <div class="nt-sync-stat"><span id="nt-sync-stat">未开启云同步</span></div>
-        <input id="nt-sync-token" type="password" placeholder="粘贴 GitHub Token（仅需勾选 gist 权限）" autocomplete="off">
-        <input id="nt-sync-gist" type="text" placeholder="Gist ID（留空自动查找或新建私密 Gist）" autocomplete="off">
-        <div class="nt-sync-help">数据仅保存在您个人名下的私密 Gist，Token 仅存本机。
-          <a href="https://github.com/settings/tokens/new?scopes=gist&description=Sein-und-Zeit-Notes" target="_blank" rel="noopener">点此快速生成 Token ↗</a>
+        <div class="nt-sync-stat"><span id="nt-sync-stat">登录 GitHub 即可多端自动云同步</span></div>
+        <button id="gh-login-btn" class="gh-login-btn" onclick="startGitHubLogin()">
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+          使用 GitHub 一键登录
+        </button>
+        <div id="nt-conn-btns" class="nt-sync-btns" style="display:none">
+          <button class="nt-sync-go" onclick="syncWithGist(false)">立即同步</button>
+          <button class="nt-sync-off" onclick="disconnectSync()">退出登录</button>
         </div>
-        <div class="nt-sync-btns">
-          <button class="nt-sync-go" onclick="connectAndSync()">连接 / 立即同步</button>
-          <button class="nt-sync-off" onclick="disconnectSync()">断开</button>
-        </div>
+        <div class="nt-sync-help">仅申请私密 Gist 权限，笔记保存在您个人私密 Gist 中。</div>
+        <details class="nt-adv">
+          <summary>高级：手动粘贴 Token / 指定 Gist ID</summary>
+          <input id="nt-sync-token" type="password" placeholder="粘贴 GitHub Token（仅需 gist 权限）" autocomplete="off">
+          <input id="nt-sync-gist" type="text" placeholder="Gist ID（留空自动查找或新建）" autocomplete="off">
+          <div class="nt-sync-btns">
+            <button class="nt-sync-go" onclick="connectAndSync()">用 Token 连接</button>
+          </div>
+        </details>
       </div>
       <div id="nt-list"></div>
     </div>
@@ -3689,9 +3708,10 @@ const AN_KEY = 'sz-annotations-v1';
 const AN_DEL_KEY = 'sz-annotations-del-v1';
 const SYNC_KEY = 'sz-sync-v1';
 const GIST_FILE = 'sein-und-zeit-notes.json';
+const OAUTH_LOGIN_URL = 'https://sein-und-zeit-oauth.l44454545.workers.dev/login';
 let annotations = [];
 let deletedMap = {};     // {anId: deletedTimestamp}
-let syncCfg = {token: '', gistId: '', lastSync: 0};
+let syncCfg = {token: '', gistId: '', user: '', lastSync: 0};
 let syncTimer = null;
 let isSyncing = false;
 let pendingSel = null;   // {sid, col, h, sec, start, end, quote, rect}
@@ -3726,8 +3746,8 @@ function loadSyncCfg(){
   try{
     const raw = localStorage.getItem(SYNC_KEY);
     const obj = raw ? JSON.parse(raw) : {};
-    return {token: obj.token || '', gistId: obj.gistId || '', lastSync: obj.lastSync || 0};
-  }catch(e){ return {token: '', gistId: '', lastSync: 0}; }
+    return {token: obj.token || '', gistId: obj.gistId || '', user: obj.user || '', lastSync: obj.lastSync || 0};
+  }catch(e){ return {token: '', gistId: '', user: '', lastSync: 0}; }
 }
 function saveSyncCfg(){
   try{ localStorage.setItem(SYNC_KEY, JSON.stringify(syncCfg)); }catch(e){}
@@ -4103,19 +4123,29 @@ function updateSyncUi(statusText){
   const stat = document.getElementById('nt-sync-stat');
   const tk = document.getElementById('nt-sync-token');
   const gid = document.getElementById('nt-sync-gist');
+  const loginBtn = document.getElementById('gh-login-btn');
+  const connBtns = document.getElementById('nt-conn-btns');
   const connected = !!syncCfg.token;
   if(btn){
     btn.classList.toggle('sync-on', connected);
-    btn.textContent = isSyncing ? '☁ 同步中…' : (connected ? '☁ 已同步' : '☁ 云同步');
+    btn.textContent = isSyncing ? '☁ 同步中…' : (connected ? '☁ 已同步' : '☁ 登录同步');
   }
+  if(loginBtn) loginBtn.style.display = connected ? 'none' : 'inline-flex';
+  if(connBtns) connBtns.style.display = connected ? 'flex' : 'none';
   if(stat){
     if(statusText) stat.textContent = statusText;
     else if(isSyncing) stat.textContent = '正在与 GitHub Gist 同步…';
-    else if(connected) stat.textContent = syncCfg.lastSync ? ('已连接 · 上次同步 ' + fmtTime(syncCfg.lastSync)) : '已连接私密 Gist';
-    else stat.textContent = '未开启云同步（当前仅本地保存）';
+    else if(connected){
+      const who = syncCfg.user ? ('@' + syncCfg.user) : 'GitHub';
+      stat.textContent = syncCfg.lastSync ? (who + ' · 已同步 ' + fmtTime(syncCfg.lastSync)) : ('已登录 ' + who);
+    }
+    else stat.textContent = '登录 GitHub 即可多端自动云同步';
   }
   if(tk && !tk.value && syncCfg.token) tk.value = syncCfg.token;
   if(gid && syncCfg.gistId) gid.value = syncCfg.gistId;
+}
+function startGitHubLogin(){
+  window.location.href = OAUTH_LOGIN_URL;
 }
 function toggleSyncBox(){
   const box = document.getElementById('nt-sync-box');
@@ -4124,13 +4154,13 @@ function toggleSyncBox(){
   updateSyncUi();
 }
 function disconnectSync(){
-  syncCfg = {token: '', gistId: '', lastSync: 0};
+  syncCfg = {token: '', gistId: '', user: '', lastSync: 0};
   const tk = document.getElementById('nt-sync-token');
   const gid = document.getElementById('nt-sync-gist');
   if(tk) tk.value = '';
   if(gid) gid.value = '';
   saveSyncCfg();
-  showToast('已断开云同步（本地笔记保留）');
+  showToast('已退出登录（本地笔记保留）');
 }
 function scheduleCloudSync(){
   if(!syncCfg.token) return;
@@ -4213,6 +4243,12 @@ async function syncWithGist(silent){
   isSyncing = true;
   updateSyncUi('正在同步…');
   try{
+    if(!syncCfg.user){
+      try{
+        const u = await ghFetch('https://api.github.com/user');
+        if(u && u.login) syncCfg.user = u.login;
+      }catch(e){}
+    }
     let gist = null;
     if(syncCfg.gistId){
       try{
@@ -4284,6 +4320,29 @@ async function syncWithGist(silent){
   }
 }
 
+function handleOAuthReturn(){
+  const h = window.location.hash || '';
+  if(h.startsWith('#gh_oauth_token=')){
+    const tok = decodeURIComponent(h.slice('#gh_oauth_token='.length));
+    try{ history.replaceState(null, '', window.location.pathname + window.location.search); }catch(e){}
+    if(tok){
+      syncCfg.token = tok;
+      syncCfg.user = '';
+      saveSyncCfg();
+      switchSbTab('notes');
+      const box = document.getElementById('nt-sync-box');
+      if(box) box.classList.add('open');
+      syncWithGist(false);
+      return true;
+    }
+  } else if(h.startsWith('#gh_oauth_error=')){
+    const err = decodeURIComponent(h.slice('#gh_oauth_error='.length));
+    try{ history.replaceState(null, '', window.location.pathname + window.location.search); }catch(e){}
+    showToast('GitHub 登录未完成：' + err);
+  }
+  return false;
+}
+
 function initAnnotations(){
   annotations = loadAnnotations();
   deletedMap = loadDeletedMap();
@@ -4293,7 +4352,8 @@ function initAnnotations(){
   }
   renderNotesSidebar();
   updateSyncUi();
-  if(syncCfg.token) setTimeout(() => syncWithGist(true), 400);
+  const handledOAuth = handleOAuthReturn();
+  if(!handledOAuth && syncCfg.token) setTimeout(() => syncWithGist(true), 400);
 
   document.addEventListener('mouseup', ev => {
     if(ev.target.closest('#hl-pop, #hl-edit')) return;
